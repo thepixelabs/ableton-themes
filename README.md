@@ -6,6 +6,8 @@
 
 No install, no account, no sign-up, and it works fully offline. Built by [PixeLabs](https://pixelabs.net).
 
+*Anonymous counters:* when online, the site and editor bump three public tallies (editor opened, theme exported, pack downloaded) via [CounterAPI](https://counterapi.dev). Each is a bare request that carries no personal data, and offline use never touches the network.
+
 ---
 
 ## Just want the themes?

@@ -23,7 +23,15 @@
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect x='1' y='1' width='14' height='14' rx='4' fill='%238a5cff'/%3E%3Crect x='19' y='1' width='14' height='14' rx='4' fill='%2352dfff'/%3E%3Crect x='1' y='19' width='14' height='14' rx='4' fill='%23b9b8c4'/%3E%3Crect x='19' y='19' width='14' height='14' rx='4' fill='%2334343f'/%3E%3C/svg%3E">
 
-<script>document.documentElement.classList.add('js');</script>
+<script>document.documentElement.classList.add('js');
+/* Anonymous download counter (CounterAPI v2, public workspace, no token, no personal data).
+   Counts clicks on the pack .zip and on any per-theme .ask link. */
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href$=".zip"], a[href$=".ask"]');
+  if (!a) return;
+  try { new Image().src = 'https://api.counterapi.dev/v2/pixelabs/themes-pack-downloaded/up?_t=' + Date.now(); } catch (err) {}
+});
+</script>
 
 <style>
 

@@ -1920,13 +1920,24 @@ function toast(msg) {
   clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('show'); }, 2600);
 }
 
+/* Anonymous usage counters (CounterAPI v2, public workspace, no token, no
+   personal data: a bare GET that bumps a number). An image beacon, not an XHR:
+   fire-and-forget, fails silently offline, and keeps the "nothing is fetched"
+   build check meaningful. */
+function count(name) {
+  try { new Image().src = 'https://api.counterapi.dev/v2/pixelabs/' + name + '/up?_t=' + Date.now(); }
+  catch (e) { /* counting must never break the tool */ }
+}
+
 function exportOne() {
   var name = (state.name || 'Untitled').replace(/[\\/:*?"<>|]/g, '');
   download(new Blob([lastXml], { type: 'application/xml' }), name + '.ask');
+  count('themes-theme-exported');
 }
 
 function exportPack() {
   download(makeZip(packFiles()), 'PixeLabs-Ableton-Themes.zip');
+  count('themes-pack-downloaded');
 }
 
 function packFiles() {
@@ -2019,6 +2030,7 @@ function boot() {
   var start = THEMES.some(function (t) { return t.id === want; }) ? want : 'graphite';
   sel.value = start;
   loadTheme(start);
+  count('themes-editor-opened');
 }
 
 document.addEventListener('DOMContentLoaded', boot);
