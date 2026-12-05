@@ -31,6 +31,23 @@ document.addEventListener('click', function (e) {
   if (!a) return;
   try { new Image().src = 'https://api.counterapi.dev/v2/pixelabs/themes-pack-downloaded/up?_t=' + Date.now(); } catch (err) {}
 });
+/* Show the totals. Each stat stays hidden if its request fails or returns nothing. */
+document.addEventListener('DOMContentLoaded', function () {
+  var box = document.getElementById('usage-stats');
+  if (!box || !window.fetch) return;
+  box.querySelectorAll('[data-counter]').forEach(function (el) {
+    fetch('https://api.counterapi.dev/v2/pixelabs/' + el.dataset.counter + '?_t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        var n = j && j.data && j.data.up_count;
+        if (typeof n !== 'number' || n < 1) return;
+        el.textContent = n.toLocaleString();
+        el.parentNode.hidden = false;
+        box.hidden = false;
+      })
+      .catch(function () {});
+  });
+});
 </script>
 
 <style>
@@ -643,6 +660,14 @@ h3{ font-size:var(--text-lg); }
 .pack-cta{ display:flex; gap:var(--space-3); flex-wrap:wrap; margin-top:var(--space-6); align-items:center; }
 .pack-note{ color:var(--text-2); font-size:var(--text-xs); }
 
+/* Live usage stats (CounterAPI). Hidden until at least one number loads. */
+.usage-stats{ display:flex; gap:var(--space-6); flex-wrap:wrap; margin-top:var(--space-6); }
+.usage-stats[hidden]{ display:none; }
+.usage-stat[hidden]{ display:none; }
+.usage-stat{ display:flex; flex-direction:column; gap:2px; }
+.usage-num{ font-family:var(--font-mono); font-size:var(--text-xl); color:var(--text-0); line-height:var(--leading-tight); font-variant-numeric:tabular-nums; }
+.usage-label{ color:var(--text-2); font-size:var(--text-xs); }
+
 /* ===================================================================
    INSTALL
    =================================================================== */
@@ -850,7 +875,7 @@ h3{ font-size:var(--text-lg); }
       "name": "Does it cost anything?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. The editor and all 45 themes are free, full stop. No email wall, no trial timer, no upsell buried in the install. It's here to put PixeLabs in front of producers; that's the whole business model."
+        "text": "No. The editor and all 45 themes are completely free. No email, no account, no trial period."
       }
     },
     {
@@ -983,6 +1008,11 @@ h3{ font-size:var(--text-lg); }
           <span class="badge">Every one of the 276 theme entries set</span>
           <span class="badge">Colour changes keep text readable</span>
           <span class="badge">Every theme checked for readable text (WCAG AA)</span>
+        </div>
+        <div class="usage-stats" id="usage-stats" hidden aria-label="Community usage">
+          <div class="usage-stat" hidden><span class="usage-num" data-counter="themes-editor-opened"></span><span class="usage-label">times the editor was opened</span></div>
+          <div class="usage-stat" hidden><span class="usage-num" data-counter="themes-theme-exported"></span><span class="usage-label">themes exported from the editor</span></div>
+          <div class="usage-stat" hidden><span class="usage-num" data-counter="themes-pack-downloaded"></span><span class="usage-label">theme downloads</span></div>
         </div>
       </div>
     </div>
@@ -1677,9 +1707,8 @@ h3{ font-size:var(--text-lg); }
         </details>
         <details class="faq-item">
           <summary>Does it cost anything?</summary>
-          <p>No. The editor and all 45 themes are free, full stop. No email
-             wall, no trial timer, no upsell buried in the install. It's free
-             because it introduces producers to PixeLabs. There is no paid version.</p>
+          <p>No. The editor and all 45 themes are completely free. No email,
+             no account, no trial period.</p>
         </details>
         <details class="faq-item">
           <summary>What version of Ableton do I need?</summary>
